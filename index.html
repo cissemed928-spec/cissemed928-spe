@@ -3,165 +3,95 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sahel Pay Global | سـاحل بـاي العالمية</title>
+    <title>سـاحل بـاي برو | Sahel Pay Global Pro</title>
+    <!-- استيراد الخطوط العربية الاحترافية -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Almarai:wght@400;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-        body { font-family: 'Tajawal', sans-serif; background-color: #f1f5f9; }
-        .sahel-gradient { background: linear-gradient(135deg, #064e3b 0%, #059669 100%); }
-        .safe-vault { background: radial-gradient(circle at top right, #1e293b, #0f172a); border: 2px solid #334155; }
-        .pending-pulse { animation: pulse 2s infinite; }
-        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+        :root { --main-font: 'Cairo', sans-serif; --secondary-font: 'Almarai', sans-serif; }
+        body { font-family: var(--main-font); background-color: #0f172a; color: white; margin: 0; padding: 0; }
+        .glass-card { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; }
+        .balance-card { background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%); shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.4); }
+        .action-btn { transition: all 0.3s ease; font-family: var(--secondary-font); }
+        .action-btn:active { transform: scale(0.95); }
     </style>
 </head>
-<body class="pb-24">
+<body class="p-4 bg-[#0a0f1e]">
 
-    <!-- شاشة الدخول -->
-    <div id="authBox" class="min-h-screen flex items-center justify-center p-6 bg-slate-50">
-        <div class="w-full max-w-md text-center space-y-8">
-            <div class="inline-block p-4 rounded-[2.5rem] bg-white shadow-2xl mb-4">
-                <div class="w-16 h-16 sahel-gradient rounded-[1.5rem] flex items-center justify-center text-3xl shadow-inner">🌍</div>
+    <div class="max-w-lg mx-auto">
+        <!-- الهيدر -->
+        <div class="flex justify-between items-center mb-6 px-2">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center font-bold text-white">S</div>
+                <h1 class="text-xl font-bold text-white">سـاحل <span class="text-blue-500">بـاي برو</span></h1>
             </div>
-            <h1 class="text-3xl font-black text-slate-900">سـاحل بـاي <span class="text-emerald-600">برو</span></h1>
-            <div id="loginView" class="space-y-4">
-                <input id="in_phone" type="text" placeholder="رقم الهاتف" class="w-full p-5 bg-white border border-slate-200 rounded-3xl outline-none text-center font-bold">
-                <input id="in_pass" type="password" placeholder="كلمة المرور" class="w-full p-5 bg-white border border-slate-200 rounded-3xl outline-none text-center">
-                <button onclick="login()" class="w-full sahel-gradient text-white py-5 rounded-3xl font-black shadow-xl active:scale-95 transition-all">دخول آمن</button>
-                <p class="text-[11px] font-bold text-slate-500 cursor-pointer" onclick="toggleAuth()">فتح حساب جديد</p>
-            </div>
+            <div class="text-xs text-blue-400 bg-blue-500/10 px-3 py-1 rounded-full">نسخة 2026</div>
         </div>
-    </div>
 
-    <!-- الواجهة الرئيسية -->
-    <div id="mainUI" class="hidden max-w-lg mx-auto bg-slate-50 min-h-screen">
-        <div class="sahel-gradient p-8 pb-20 rounded-b-[4rem] text-white relative shadow-2xl">
-            <div class="flex justify-between items-center mb-8">
-                <span id="userName" class="font-bold">مرحباً بك</span>
-                <div id="adminTag" class="hidden bg-yellow-400 text-black px-4 py-1.5 rounded-full text-[9px] font-black">ADMIN MODE</div>
-            </div>
-            <div class="safe-vault p-8 rounded-[3rem] text-center relative overflow-hidden">
-                <p class="text-[9px] font-black uppercase text-emerald-400 mb-2">Secure Wallet Balance</p>
-                <div class="flex items-center justify-center gap-4">
-                    <span class="text-2xl font-bold text-emerald-500">LYD</span>
-                    <h2 id="balanceVal" class="text-5xl font-black tracking-tighter">0.00</h2>
-                    <button onclick="toggleBalance()" class="p-2 bg-white/5 rounded-full">👁️</button>
+        <!-- بطاقة الرصيد -->
+        <div class="balance-card p-8 rounded-[32px] mb-8 relative overflow-hidden">
+            <div class="relative z-10">
+                <p class="text-blue-100 text-sm mb-2 opacity-80">إجمالي الرصيد المتاح</p>
+                <h2 id="balanceDisp" class="text-5xl font-bold mb-4 tracking-tighter">0.00 <span class="text-xl font-normal opacity-70">د.ل</span></h2>
+                <div class="flex gap-4">
+                    <span class="bg-white/10 px-3 py-1 rounded-full text-[10px] backdrop-blur-sm">الحساب قيد التوثيق</span>
+                    <span class="bg-white/10 px-3 py-1 rounded-full text-[10px] backdrop-blur-sm">ID: 928-SPE</span>
                 </div>
             </div>
         </div>
 
-        <div class="px-6 -mt-12 grid grid-cols-4 gap-4">
-            <button onclick="openModal('send_intl')" class="bg-white p-4 rounded-[2rem] shadow-xl flex flex-col items-center gap-2">
-                <span class="text-2xl">🌍</span><span class="text-[9px] font-black text-slate-700">إرسال</span>
-            </button>
-            <button onclick="openModal('withdraw')" class="bg-white p-4 rounded-[2rem] shadow-xl flex flex-col items-center gap-2">
-                <span class="text-2xl">🏦</span><span class="text-[9px] font-black text-slate-700">سحب</span>
-            </button>
-            <button onclick="openModal('support')" class="bg-white p-4 rounded-[2rem] shadow-xl flex flex-col items-center gap-2">
-                <span class="text-2xl">🎧</span><span class="text-[9px] font-black text-slate-700">دعم</span>
-            </button>
-            <button onclick="openModal('kyc')" class="bg-white p-4 rounded-[2rem] shadow-xl flex flex-col items-center gap-2">
-                <span class="text-2xl">🆔</span><span class="text-[9px] font-black text-slate-700">توثيق</span>
-            </button>
-        </div>
-
-        <div class="p-8 space-y-6">
-            <h3 class="font-black text-slate-800 text-lg">العمليات الأخيرة</h3>
-            <div id="transactionsList" class="space-y-4">
-                <p class="text-center text-xs text-slate-400 italic">لا توجد عمليات معالجة حالياً</p>
-            </div>
-        </div>
-
-        <div id="adminPanel" class="hidden px-8 pb-10">
-            <div class="bg-slate-900 rounded-[3rem] p-8 text-white shadow-2xl">
-                <h4 class="text-xs font-black text-emerald-400 mb-6">🛠️ لوحة التحكم بالرصيد</h4>
-                <div class="space-y-4">
-                    <input id="add_amt" type="number" placeholder="المبلغ المضاف (دينار)" class="w-full p-4 bg-white/5 border border-white/10 rounded-2xl outline-none text-sm">
-                    <button onclick="addCredit()" class="w-full bg-emerald-500 text-white py-4 rounded-2xl font-black text-xs uppercase">شحن محفظة العميل</button>
+        <!-- أزرار العمليات -->
+        <div class="grid grid-cols-2 gap-4 mb-8">
+            <button onclick="requestOp('إيداع')" class="action-btn glass-card p-5 text-center">
+                <div class="bg-blue-500/10 w-12 h-12 rounded-2xl flex items-center justify-center mx-auto mb-3">
+                    <i class="fas fa-arrow-down text-blue-500 text-xl"></i>
                 </div>
-            </div>
+                <span class="text-sm font-semibold block text-white">إيداع أموال</span>
+            </button>
+            <button onclick="requestOp('سحب')" class="action-btn glass-card p-5 text-center">
+                <div class="bg-red-500/10 w-12 h-12 rounded-2xl flex items-center justify-center mx-auto mb-3">
+                    <i class="fas fa-arrow-up text-red-500 text-xl"></i>
+                </div>
+                <span class="text-sm font-semibold block text-white">سحب نقدي</span>
+            </button>
+            <button onclick="requestOp('تحويل خارجي')" class="action-btn glass-card p-5 text-center">
+                <div class="bg-amber-500/10 w-12 h-12 rounded-2xl flex items-center justify-center mx-auto mb-3">
+                    <i class="fas fa-globe-africa text-amber-500 text-xl"></i>
+                </div>
+                <span class="text-sm font-semibold block text-white">تحويل (16 دولة)</span>
+            </button>
+            <button onclick="toggleSection('kyc-form')" class="action-btn glass-card p-5 text-center border-green-500/30">
+                <div class="bg-green-500/10 w-12 h-12 rounded-2xl flex items-center justify-center mx-auto mb-3">
+                    <i class="fas fa-id-card text-green-500 text-xl"></i>
+                </div>
+                <span class="text-sm font-bold block text-green-400">توثيق الحساب (KYC)</span>
+            </button>
         </div>
-    </div>
 
-    <div id="modalBox" class="hidden fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-end">
-        <div class="bg-white w-full rounded-t-[4rem] p-10 space-y-6 animate-pop max-h-[85vh] overflow-y-auto">
-            <h3 id="modalTitle" class="text-2xl font-black text-slate-900 text-center">...</h3>
-            <div id="modalContent" class="space-y-4"></div>
-            <button onclick="executeTransfer()" class="w-full sahel-gradient text-white py-5 rounded-[2rem] font-black shadow-2xl">تأكيد الطلب</button>
-            <button onclick="closeModal()" class="w-full text-slate-400 font-bold py-2 text-xs text-center">إلغاء</button>
+        <!-- نموذج توثيق الهوية KYC -->
+        <div id="kyc-form" class="hidden glass-card p-6 mb-8">
+            <h3 class="text-lg font-bold mb-4 text-blue-400">فتح حساب وتوثيق الهوية</h3>
+            <input type="text" placeholder="الاسم بالكامل" class="w-full bg-slate-800 border-none rounded-xl p-4 mb-3 text-sm">
+            <input type="file" class="w-full bg-slate-800 border-none rounded-xl p-3 mb-4 text-xs">
+            <button onclick="alert('تم استلام وثائق الهوية. جاري المراجعة من قبل المدير.')" class="w-full bg-green-600 py-4 rounded-xl font-bold">إرسال للتوثيق</button>
         </div>
+
+        <!-- تذييل الصفحة -->
+        <p class="text-center text-slate-500 text-[10px] mt-8">
+            جميع العمليات تخضع للرقابة اليدوية لضمان الأمان <br> 
+            &copy; 2026 Sahel Pay Global Pro.
+        </p>
     </div>
 
     <script>
-        let isShown = false;
-        let currentUser = { balance: 0.00, isAdmin: false };
-        const countries = [
-            { n: "مالي", f: "🇲🇱", c: "+223" }, { n: "السنغال", f: "🇸🇳", c: "+221" },
-            { n: "النيجر", f: "🇳🇪", c: "+227" }, { n: "ساحل العاج", f: "🇨🇮", c: "+225" },
-            { n: "غينيا", f: "🇬🇳", c: "+224" }, { n: "بوركينا فاسو", f: "🇧🇫", c: "+226" },
-            { n: "بنين", f: "🇧🇯", c: "+229" }, { n: "توغو", f: "🇹🇬", c: "+228" },
-            { n: "الكاميرون", f: "🇨🇲", c: "+237" }, { n: "الغابون", f: "🇬🇦", c: "+241" },
-            { n: "تشاد", f: "🇹🇩", c: "+235" }, { n: "النيجيريا", f: "🇳🇬", c: "+234" },
-            { n: "غانا", f: "🇬🇭", c: "+233" }, { n: "موريتانيا", f: "🇲🇷", c: "+222" },
-            { n: "ليبيا", f: "🇱🇾", c: "+218" }, { n: "مصر", f: "🇪🇬", c: "+20" }
-        ];
-
-        function login() {
-            const phone = document.getElementById('in_phone').value;
-            if(phone === "0910000000") {
-                currentUser.isAdmin = true;
-                document.getElementById('adminTag').classList.remove('hidden');
-                document.getElementById('adminPanel').classList.remove('hidden');
-            }
-            document.getElementById('authBox').classList.add('hidden');
-            document.getElementById('mainUI').classList.remove('hidden');
+        function requestOp(type) {
+            alert("✅ تم إرسال طلب " + type + " بنجاح.\nيرجى انتظار الموافقة اليدوية من المدير لتغيير الرصيد.");
         }
-
-        function openModal(type) {
-            const m = document.getElementById('modalBox');
-            const t = document.getElementById('modalTitle');
-            const c = document.getElementById('modalContent');
-            m.classList.remove('hidden');
-            if(type === 'send_intl') {
-                t.innerText = "حوالة دولية";
-                let options = countries.map(d => `<option value="${d.n}">${d.f} ${d.n} (${d.c})</option>`).join('');
-                c.innerHTML = `<select id="dest_country" class="w-full p-5 bg-slate-50 rounded-2xl outline-none font-bold">${options}</select><input id="dest_amt" type="number" placeholder="المبلغ بالدينار" class="w-full p-5 bg-slate-50 rounded-2xl outline-none font-bold">`;
-            } else if(type === 'withdraw') {
-                t.innerText = "سحب نقدي";
-                c.innerHTML = `<input type="number" placeholder="المبلغ" class="w-full p-5 bg-slate-50 rounded-2xl outline-none">`;
-            } else if(type === 'kyc') {
-                t.innerText = "توثيق الهوية";
-                c.innerHTML = `<p class="text-xs text-gray-500">يرجى رفع صورة الجواز لتفعيل الحساب بالكامل.</p><input type="file" class="w-full p-4 bg-slate-50 rounded-2xl">`;
-            }
+        function toggleSection(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('hidden');
         }
-
-        function executeTransfer() {
-            const amt = parseFloat(document.getElementById('dest_amt')?.value || 0);
-            if(amt > currentUser.balance) { alert("⚠️ الرصيد الحالي 0.00. يرجى الشحن أولاً."); return; }
-            
-            const list = document.getElementById('transactionsList');
-            if(list.innerText.includes("لا توجد")) list.innerHTML = "";
-            list.innerHTML = `
-                <div class="bg-white p-5 rounded-[2rem] shadow-sm border border-slate-100 flex justify-between items-center animate-pop">
-                    <div><p class="font-black text-slate-800 text-xs">حوالة دولية</p><p class="text-[9px] text-slate-400 font-bold">${new Date().toLocaleTimeString('ar-LY')}</p></div>
-                    <div class="text-right"><p class="font-black text-xs text-red-500">-${amt} د.ل</p><span class="bg-amber-100 text-amber-700 text-[8px] px-2 py-1 rounded-full font-black pending-pulse">قيد المراجعة</span></div>
-                </div>` + list.innerHTML;
-            alert("✅ الطلب قيد المراجعة لدى الإدارة.");
-            closeModal();
-        }
-
-        function addCredit() {
-            const amt = parseFloat(document.getElementById('add_amt').value);
-            if(amt > 0) {
-                currentUser.balance += amt;
-                document.getElementById('balanceVal').innerText = currentUser.balance.toFixed(2);
-                alert("🏦 تم شحن المحفظة بنجاح.");
-                document.getElementById('add_amt').value = "";
-            }
-        }
-
-        function toggleBalance() { isShown = !isShown; document.getElementById('balanceVal').innerText = isShown ? currentUser.balance.toFixed(2) : "****"; }
-        function closeModal() { document.getElementById('modalBox').classList.add('hidden'); }
-        function toggleAuth() { alert("نظام التسجيل تحت الصيانة، يرجى التواصل مع المدير."); }
     </script>
 </body>
 </html>
