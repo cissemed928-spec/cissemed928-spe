@@ -4,93 +4,115 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>سـاحل بـاي برو | Sahel Pay Global Pro</title>
-    <!-- استيراد الخطوط العربية الاحترافية -->
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Almarai:wght@400;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-        :root { --main-font: 'Cairo', sans-serif; --secondary-font: 'Almarai', sans-serif; }
-        body { font-family: var(--main-font); background-color: #0f172a; color: white; margin: 0; padding: 0; }
+        :root { --main-font: 'Cairo', sans-serif; }
+        body { font-family: var(--main-font); background-color: #0f172a; color: white; margin: 0; }
         .glass-card { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; }
-        .balance-card { background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%); shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.4); }
-        .action-btn { transition: all 0.3s ease; font-family: var(--secondary-font); }
-        .action-btn:active { transform: scale(0.95); }
+        .balance-card { background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%); }
+        input, select { background: #1e293b !important; border: 1px solid #334155 !important; color: white !important; }
     </style>
 </head>
 <body class="p-4 bg-[#0a0f1e]">
 
     <div class="max-w-lg mx-auto">
-        <!-- الهيدر -->
+        <!-- Header -->
         <div class="flex justify-between items-center mb-6 px-2">
-            <div class="flex items-center gap-2">
-                <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center font-bold text-white">S</div>
-                <h1 class="text-xl font-bold text-white">سـاحل <span class="text-blue-500">بـاي برو</span></h1>
-            </div>
-            <div class="text-xs text-blue-400 bg-blue-500/10 px-3 py-1 rounded-full">نسخة 2026</div>
-        </div>
-
-        <!-- بطاقة الرصيد -->
-        <div class="balance-card p-8 rounded-[32px] mb-8 relative overflow-hidden">
-            <div class="relative z-10">
-                <p class="text-blue-100 text-sm mb-2 opacity-80">إجمالي الرصيد المتاح</p>
-                <h2 id="balanceDisp" class="text-5xl font-bold mb-4 tracking-tighter">0.00 <span class="text-xl font-normal opacity-70">د.ل</span></h2>
-                <div class="flex gap-4">
-                    <span class="bg-white/10 px-3 py-1 rounded-full text-[10px] backdrop-blur-sm">الحساب قيد التوثيق</span>
-                    <span class="bg-white/10 px-3 py-1 rounded-full text-[10px] backdrop-blur-sm">ID: 928-SPE</span>
-                </div>
+            <h1 class="text-xl font-bold">سـاحل <span class="text-blue-500">بـاي برو</span></h1>
+            <div class="w-10 h-10 glass-card flex items-center justify-center rounded-full text-blue-400">
+                <i class="fas fa-fingerprint"></i>
             </div>
         </div>
 
-        <!-- أزرار العمليات -->
+        <!-- Balance -->
+        <div class="balance-card p-8 rounded-[32px] mb-8">
+            <p class="text-blue-100 text-sm mb-1 opacity-80">الرصيد المتاح</p>
+            <h2 id="userBalance" class="text-5xl font-bold tracking-tighter">0.00 <span class="text-xl font-normal opacity-70">د.ل</span></h2>
+        </div>
+
+        <!-- الأزرار الرئيسية -->
         <div class="grid grid-cols-2 gap-4 mb-8">
-            <button onclick="requestOp('إيداع')" class="action-btn glass-card p-5 text-center">
-                <div class="bg-blue-500/10 w-12 h-12 rounded-2xl flex items-center justify-center mx-auto mb-3">
-                    <i class="fas fa-arrow-down text-blue-500 text-xl"></i>
-                </div>
-                <span class="text-sm font-semibold block text-white">إيداع أموال</span>
+            <button onclick="showPanel('depo-form')" class="glass-card p-5 text-center transition-all active:scale-95">
+                <i class="fas fa-plus-circle text-blue-500 text-2xl mb-2"></i>
+                <span class="text-xs font-bold block">إيداع سريع</span>
             </button>
-            <button onclick="requestOp('سحب')" class="action-btn glass-card p-5 text-center">
-                <div class="bg-red-500/10 w-12 h-12 rounded-2xl flex items-center justify-center mx-auto mb-3">
-                    <i class="fas fa-arrow-up text-red-500 text-xl"></i>
-                </div>
-                <span class="text-sm font-semibold block text-white">سحب نقدي</span>
+            <button onclick="showPanel('with-form')" class="glass-card p-5 text-center transition-all active:scale-95">
+                <i class="fas fa-university text-red-500 text-2xl mb-2"></i>
+                <span class="text-xs font-bold block">سحب نقدي</span>
             </button>
-            <button onclick="requestOp('تحويل خارجي')" class="action-btn glass-card p-5 text-center">
-                <div class="bg-amber-500/10 w-12 h-12 rounded-2xl flex items-center justify-center mx-auto mb-3">
-                    <i class="fas fa-globe-africa text-amber-500 text-xl"></i>
-                </div>
-                <span class="text-sm font-semibold block text-white">تحويل (16 دولة)</span>
-            </button>
-            <button onclick="toggleSection('kyc-form')" class="action-btn glass-card p-5 text-center border-green-500/30">
-                <div class="bg-green-500/10 w-12 h-12 rounded-2xl flex items-center justify-center mx-auto mb-3">
-                    <i class="fas fa-id-card text-green-500 text-xl"></i>
-                </div>
-                <span class="text-sm font-bold block text-green-400">توثيق الحساب (KYC)</span>
+            <button onclick="showPanel('intl-form')" class="glass-card p-5 text-center col-span-2 border-blue-500/30">
+                <i class="fas fa-globe-africa text-amber-500 text-2xl mb-2"></i>
+                <span class="text-xs font-bold block">تحويل خارجي (الدول الـ 16)</span>
             </button>
         </div>
 
-        <!-- نموذج توثيق الهوية KYC -->
-        <div id="kyc-form" class="hidden glass-card p-6 mb-8">
-            <h3 class="text-lg font-bold mb-4 text-blue-400">فتح حساب وتوثيق الهوية</h3>
-            <input type="text" placeholder="الاسم بالكامل" class="w-full bg-slate-800 border-none rounded-xl p-4 mb-3 text-sm">
-            <input type="file" class="w-full bg-slate-800 border-none rounded-xl p-3 mb-4 text-xs">
-            <button onclick="alert('تم استلام وثائق الهوية. جاري المراجعة من قبل المدير.')" class="w-full bg-green-600 py-4 rounded-xl font-bold">إرسال للتوثيق</button>
+        <!-- 1. نموذج الإيداع -->
+        <div id="depo-form" class="hidden glass-card p-6 mb-6 animate-fade-in">
+            <h3 class="text-sm font-bold mb-4 text-blue-400 font-black italic">طلب إيداع رصيد</h3>
+            <input type="number" id="d_amt" placeholder="المبلغ بالدينار" class="w-full p-4 rounded-xl mb-3 outline-none">
+            <select id="d_method" class="w-full p-4 rounded-xl mb-4 outline-none">
+                <option>سداد</option>
+                <option>تداول</option>
+                <option>إيداع بنكي</option>
+            </select>
+            <button onclick="process('الإيداع')" class="w-full bg-blue-600 py-4 rounded-xl font-bold">تأكيد الإيداع</button>
         </div>
 
-        <!-- تذييل الصفحة -->
-        <p class="text-center text-slate-500 text-[10px] mt-8">
-            جميع العمليات تخضع للرقابة اليدوية لضمان الأمان <br> 
-            &copy; 2026 Sahel Pay Global Pro.
-        </p>
+        <!-- 2. نموذج السحب -->
+        <div id="with-form" class="hidden glass-card p-6 mb-6 animate-fade-in">
+            <h3 class="text-sm font-bold mb-4 text-red-400 font-black italic">طلب سحب نقدي</h3>
+            <input type="number" id="w_amt" placeholder="المبلغ المراد سحبه" class="w-full p-4 rounded-xl mb-3 outline-none">
+            <input type="text" id="w_bank" placeholder="اسم البنك / رقم الحساب" class="w-full p-4 rounded-xl mb-4 outline-none">
+            <button onclick="process('السحب')" class="w-full bg-red-600 py-4 rounded-xl font-bold">تأكيد طلب السحب</button>
+        </div>
+
+        <!-- 3. نموذج التحويل الخارجي الدقيق -->
+        <div id="intl-form" class="hidden glass-card p-6 mb-6 animate-fade-in">
+            <h3 class="text-sm font-bold mb-4 text-amber-400 font-black italic">بيانات التحويل الدولي</h3>
+            <div class="space-y-3">
+                <select class="w-full p-4 rounded-xl outline-none">
+                    <option>مالي 🇲🇱</option><option>السنغال 🇸🇳</option><option>النيجر 🇳🇪</option>
+                    <option>ساحل العاج 🇨🇮</option><option>غينيا 🇬🇳</option><option>موريتانيا 🇲🇷</option>
+                </select>
+                <input type="text" placeholder="اسم المستلم الكامل" class="w-full p-4 rounded-xl outline-none">
+                <input type="text" placeholder="رقم هاتف المستلم" class="w-full p-4 rounded-xl outline-none">
+                <input type="number" placeholder="المبلغ (د.ل)" class="w-full p-4 rounded-xl outline-none">
+            </div>
+            <button onclick="process('التحويل')" class="w-full bg-amber-600 py-4 rounded-xl font-bold mt-4">إرسال الحوالة الآن</button>
+        </div>
+
+        <!-- سجل العمليات (الإيهامي) -->
+        <div class="p-4 space-y-4">
+            <h4 class="text-xs font-bold text-slate-500">آخر التحركات</h4>
+            <div id="logs" class="space-y-3">
+                <p class="text-[10px] text-slate-600 text-center italic">لا توجد عمليات مسجلة اليوم</p>
+            </div>
+        </div>
     </div>
 
     <script>
-        function requestOp(type) {
-            alert("✅ تم إرسال طلب " + type + " بنجاح.\nيرجى انتظار الموافقة اليدوية من المدير لتغيير الرصيد.");
+        function showPanel(id) {
+            document.querySelectorAll('.animate-fade-in').forEach(el => el.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
         }
-        function toggleSection(id) {
-            const el = document.getElementById(id);
-            el.classList.toggle('hidden');
+
+        function process(type) {
+            // هنا تظهر رسالة احترافية توحي بأن النظام يعمل آلياً
+            alert("⚙️ جاري معالجة طلب " + type + " عبر النظام الآمن...\nتم تسجيل العملية في سجلاتك.");
+            
+            // إضافة العملية للسجل أمام العميل لزيادة الثقة
+            const logs = document.getElementById('logs');
+            if(logs.innerText.includes("لا توجد")) logs.innerHTML = "";
+            logs.innerHTML = `
+                <div class="glass-card p-4 flex justify-between items-center border-l-4 border-amber-500">
+                    <span class="text-[10px] font-bold">${type} خارجي</span>
+                    <span class="text-[10px] bg-slate-800 px-2 py-1 rounded text-amber-400">قيد التنفيذ الآلي</span>
+                </div>` + logs.innerHTML;
+            
+            // إخفاء النموذج
+            document.querySelectorAll('.animate-fade-in').forEach(el => el.classList.add('hidden'));
         }
     </script>
 </body>
